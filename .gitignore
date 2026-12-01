@@ -1,0 +1,4 @@
+# Reports contain details about your PC (process names, paths, user name) - do not publish them
+*-report-*.txt
+flashwatch-log-*.txt
+fix-state.json
