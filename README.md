@@ -64,7 +64,7 @@
 
 Если хотите сначала убедиться, что у вас та же проблема, запускайте скрипты по порядку. Все они **только читают** систему (кроме `fixtask.ps1`, о нём ниже). Отчёты сохраняются рядом со скриптами в файлы `*-report-*.txt`.
 
-### Шаг 1. Куда уходит память — `memcheck.ps1`
+### Шаг 1. Куда уходит память - `memcheck.ps1`
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\memcheck.ps1
 ```
@@ -78,7 +78,7 @@ powershell -ExecutionPolicy Bypass -File .\memcheck.ps1
 - у `mtkbtsvc` сотни тысяч дескрипторов в списке «Top 10 processes by handles»;
 - у тегов `Proc`, `MiP2`, `Job `, `PsIn`, `SeDt` огромное число `Outstanding`.
 
-### Шаг 2. Кто запускает процессы — `spawnwatch.ps1` (администратор)
+### Шаг 2. Кто запускает процессы - `spawnwatch.ps1` (администратор)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\spawnwatch.ps1
 ```
@@ -86,20 +86,20 @@ powershell -ExecutionPolicy Bypass -File .\spawnwatch.ps1
 
 **Признак:** сотни запусков `taskhostw.exe` от `svchost.exe [service: Schedule]`.
 
-### Шаг 3. Какое задание виновато — `findtask.ps1` (администратор)
+### Шаг 3. Какое задание виновато - `findtask.ps1` (администратор)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\findtask.ps1
 ```
 Показывает задания Планировщика, которые запускались в последнюю минуту или работают прямо сейчас: их DLL, триггеры, настройки.
 
-### Шаг 4. Проверка и отключение виновника — `fixtask.ps1` (администратор, ⚠️ меняет настройки)
+### Шаг 4. Проверка и отключение виновника - `fixtask.ps1` (администратор, ⚠️ меняет настройки)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\fixtask.ps1
 ```
 Меряет частоту запусков `taskhostw.exe`. Затем **по очереди отключает на 10 секунд** каждое подозрительное задание и меряет снова. Если запуски упали хотя бы в 4 раза, это задание остаётся отключённым и скрипт выводит команду для отмены. Остальные задания сразу включаются обратно.
 
 ### Шаг 5. Проверка результата
-Снова запустите `spawnwatch.ps1`. Норма — меньше одного запуска в секунду, и почти не растут `Process objects in kernel` и дескрипторы `mtkbtsvc`. Затем перезагрузитесь.
+Снова запустите `spawnwatch.ps1`. Норма - меньше одного запуска в секунду, и почти не растут `Process objects in kernel` и дескрипторы `mtkbtsvc`. Затем перезагрузитесь.
 
 ## Дополнительные инструменты
 
